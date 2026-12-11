@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The prime 2 is included. The natural numbers 0 and 1 and all composite values fail Nat.Prime.",
+      "clause": "prime-exponent",
+      "conclusion": "The implication asks for a witness with both normalizations and the functional equality for every prime p.",
+      "definitions": "Nat.Prime denotes ordinary primality on the natural exponent, interpreting the source phrase prime number.",
+      "dependencies": "The binder supplies the same p in both powers of G, in the power of X, and in the integer multiplier.",
+      "hypotheses": "Primality is the only restriction on p. Lean expresses it as the premise of an implication quantified over the naturals.",
+      "nonvacuity": "The premise holds at p equal to 2, so the universal implication imposes actual existence obligations.",
+      "quantifiers": "Every natural prime p is quantified before the existential series, which can therefore depend on p.",
+      "scope_and_credit": "The universal prime condition is from Paul D. Hanna’s final A271931 comment. The displayed prime-five series is an instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees zero and one are fixed by the normalizations. Arbitrarily high degrees remain part of the series.",
+      "clause": "integer-series",
+      "conclusion": "For each eligible p the target supplies at least one integer series satisfying the subsequent conjuncts.",
+      "definitions": "PowerSeries ℤ consists of formal series with natural degree indices and a coefficient in ℤ at every degree.",
+      "dependencies": "One witness supplies the powered series on the left, the outer series on the right, and the powered series inside the argument.",
+      "hypotheses": "An integer coefficient at every degree is built into the witness type, with no analytic convergence premise.",
+      "nonvacuity": "The zero series is in the coefficient type but fails the unit linear requirement, so type membership alone cannot suffice.",
+      "quantifiers": "The existential quantifier is inside the prime quantifier and supplies a possibly p-dependent G.",
+      "scope_and_credit": "PowerSeries ℤ realizes Hanna’s integer series. The existential conjecture leaves uniqueness to separate work.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This clause fixes degree zero. The separate linear condition fixes degree one.",
+      "clause": "constant-normalization",
+      "conclusion": "The zeroth coefficient of the supplied series is zero, as required by Hanna’s condition G(0)=0.",
+      "definitions": "Evaluation at zero for a formal series is its constant coefficient, expressed by PowerSeries.constantCoeff G.",
+      "dependencies": "Taken with the linear clause, this makes G start with x. The inner argument has zero constant term by its positive power of X and its other factor X.",
+      "hypotheses": "Zero constant coefficient is a required property of the witness in the existential conclusion.",
+      "nonvacuity": "Any series with nonzero constant coefficient fails this condition even if its linear coefficient is one.",
+      "quantifiers": "The equation holds for the same G that is chosen for each prime and satisfies the linear constraint and identity.",
+      "scope_and_credit": "Hanna states the zero constant normalization in the final COMMENTS line and the powered formulation retains it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index 1 is the degree of x. Index 0 is handled by the independent constant normalization.",
+      "clause": "linear-normalization",
+      "conclusion": "The supplied G starts with x with unit coefficient, which specifies the normalized branch of the root.",
+      "definitions": "The formal derivative evaluated at zero equals [x]G(x), expressed as PowerSeries.coeff 1 G.",
+      "dependencies": "Combined with the zero constant coefficient, this gives leading term x and selects the root with that leading term.",
+      "hypotheses": "The equality to one is a required witness normalization, paired with the zero constant coefficient.",
+      "nonvacuity": "The unit linear coefficient excludes G equal to zero, which by itself would satisfy the powered equality.",
+      "quantifiers": "For every eligible prime the same existential G must have coefficient at degree one equal to one.",
+      "scope_and_credit": "OEIS specifies the derivative at zero explicitly. The frozen README identifies it with the coefficient of x.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner argument starts with x to p for every admissible p. Because G has leading term x, the composition also starts with x to p.",
+      "clause": "normalized-substitution",
+      "conclusion": "G to the p-th power equals the composition of outer G with x to p plus p times x times G to p. The leading term x makes G the specified normalized root.",
+      "definitions": "PowerSeries.X is the series x and the cast of p is the constant multiplier. PowerSeries.subst takes the inner argument first and the outer G second.",
+      "dependencies": "At the first differing coefficient of two candidate roots with leading term x, their p-th powers differ by p times that difference in the corresponding shifted degree. Multiplication by p is injective over ℤ.",
+      "hypotheses": "Primality gives p at least two. Both summands of the inner series have zero constant coefficient, so formal composition is defined.",
+      "nonvacuity": "The two leading terms agree by normalization. The equality of series constrains every coefficient beyond that leading term as well.",
+      "quantifiers": "The identity is an equality of full formal series for the chosen G at every prime p.",
+      "scope_and_credit": "The powered form preserves Hanna’s normalized root and the exact prime multiplier. TrureTuring proves the full existence assertion at the pinned revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d60d551ba20675e3979936924d2032919c3269db5679c196ded316148c50101f",
+  "repository": "lean4human/L4H-20261210-111201-E0B4-hanna-a271931-prime-substitution-integrality",
+  "reviewer_operation": "site-review-zbUUodXcubrL8nfXimHi-VTBoQ1TCZjuQBs0RwdCFgk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clause pairs cover every obligation in the final A271931 COMMENTS sentence and the frozen README: a universal natural prime, an existential integer formal series, zero constant term, unit linear term and the normalized substitution equation. The coefficient interpretation and the zero constant term of the substituted argument are accounted for in Target.lean. The normalized root is identified by its leading term x and injectivity of p-th powers on this normalized class over the integers. The adjacent Catalan comparisons, prime-five example and reversion assertions are separate source material.",
+  "source_digest": "579f34012e11f4d0c87a14d80c4441328ab6a1975cdc38f98c96efe893e12553",
+  "target_id": "proposition"
+}
