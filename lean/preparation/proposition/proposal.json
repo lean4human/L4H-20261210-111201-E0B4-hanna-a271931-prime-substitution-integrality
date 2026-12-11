@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every prime number $p$",
+      "id": "prime-exponent",
+      "lean_fragment": "∀ p : ℕ, p.Prime →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists an integer-coefficient formal power series $G(x)\\in\\mathbb{Z}[[x]]$",
+      "id": "integer-series",
+      "lean_fragment": "∃ G : PowerSeries ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$G(0)=0$",
+      "id": "constant-normalization",
+      "lean_fragment": "PowerSeries.constantCoeff G = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$G^\\prime(0)=1$",
+      "id": "linear-normalization",
+      "lean_fragment": "PowerSeries.coeff 1 G = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nG(x)^p=G\\!\\left(x^p+p\\,x\\,G(x)^p\\right).\n$$",
+      "id": "normalized-substitution",
+      "lean_fragment": "G ^ p = PowerSeries.subst (PowerSeries.X ^ p + (p : PowerSeries ℤ) * PowerSeries.X * G ^ p) G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cc4bb487c878aaac0747eb1cce0eab9c8b4b78e3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the full prime-indexed existence claim and expresses the normalized root equation as an equality of integer-coefficient formal series.",
+      "credit": "Paul D. Hanna stated the conjecture in the final COMMENTS line of OEIS A271931. TrureTuring supplies the formal proof in HannaPrimeSubstitutionIntegrality.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The OEIS A271931 family motivates asking whether the normalized formal substitution equation has an integer-coefficient solution at every prime exponent.",
+      "statement": "Hanna conjectured that for every prime number $p$ there exists an integer-coefficient formal power series $G(x)\\in\\mathbb{Z}[[x]]$ such that $G(0)=0$, $G^\\prime(0)=1$, and\n$$\nG(x)^p=G\\!\\left(x^p+p\\,x\\,G(x)^p\\right).\n$$\nThis is the powered form of the equation in OEIS A271931, with the $p$-th root normalized to have coefficient of $x$ equal to $1$.",
+      "title": "Hanna’s prime substitution integrality conjecture (OEIS A271931)"
+    },
+    "zh": {
+      "contribution": "冻结命题保留对所有素数的存在量词和两个归一化条件，并将指定分支的根式方程写成整数系数形式幂级数的幂等式。",
+      "credit": "Paul D. Hanna 在 OEIS A271931 的 COMMENTS 末条提出原猜想。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 HannaPrimeSubstitutionIntegrality.result 中给出完整形式化证明。",
+      "motivation": "OEIS A271931 一族的生成级数引出统一的整性问题：每个素数指数是否都对应满足同一代换方程的归一化整数系数形式幂级数。",
+      "statement": "Hanna 猜想，对每个素数 $p$，存在整数系数形式幂级数 $G(x)\\in\\mathbb{Z}[[x]]$，满足 $G(0)=0$、$G^\\prime(0)=1$ 以及\n$$\nG(x)^p=G\\!\\left(x^p+p\\,x\\,G(x)^p\\right).\n$$\n这是 OEIS A271931 中根式方程的 $p$ 次幂形式，其中 $p$ 次根归一化为 $x$ 的系数等于 $1$。",
+      "title": "Hanna 的素数代换整性猜想（OEIS A271931）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111201-E0B4-hanna-a271931-prime-substitution-integrality",
+  "review_scope": {
+    "boundary_cases": "The prime 2 is included. Zero, one and composite numbers fail the premise. The degree-zero and degree-one witness conditions are both enforced.",
+    "correspondence": {
+      "conclusion": "Each prime has a normalized G whose p-th power equals outer G composed with the inner series x to p plus p times x times G to p.",
+      "correspondence": "The exact Lean fragments give the same quantifier order, coefficient ring, normalizations, powers and direction of composition. The normalized G is the selected root whenever the powered equality holds.",
+      "definitions": "The natural number p is both the exponent and the integer scalar multiplier. G is a formal power series over ℤ. The symbol [x] extracts its degree-one coefficient.",
+      "hypotheses": "The prime predicate restricts p. The constant and linear equalities constrain the existential witness. Positivity of p and the factor x give the inner argument zero constant coefficient.",
+      "reviewer": "site-review-zbUUodXcubrL8nfXimHi-VTBoQ1TCZjuQBs0RwdCFgk",
+      "scope": "This is the universal prime existence conjecture in the final A271931 comment. The archive’s composite, uniqueness, multiplier and reversion matters have separate coordinates.",
+      "source_statement": "OEIS A271931, archived HTML line 208, asks for an integer series at every prime with constant coefficient zero and linear coefficient one. HTML line 258 gives the powered equation in the prime-five instance."
+    },
+    "dependencies": "Target.lean imports Mathlib for Nat.Prime, PowerSeries and formal substitution. The later proof citation separately imports the pinned TrureTuring module.",
+    "domains": "Natural numbers index the prime exponent and series degrees. The coefficient ring is the integers. Substitution and powers are formal series operations.",
+    "nonvacuity": "There are eligible primes and the witness must start with x, which excludes the zero solution. The equation requires equality in every degree.",
+    "preparer": "site-publication-cc4bb487c878aaac0747eb1cce0eab9c8b4b78e3",
+    "reviewer": "site-review-zbUUodXcubrL8nfXimHi-VTBoQ1TCZjuQBs0RwdCFgk",
+    "source_sha256": "579f34012e11f4d0c87a14d80c4441328ab6a1975cdc38f98c96efe893e12553",
+    "target_digest": "8b859853ac7f8d07a2ffbc810595775728e0f50fba9c217b33a5d4a11598b6f0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A271931, final COMMENTS line, beginning “More generally, for prime p” and ending “(conjecture)” (archived HTML line 208). The AUTHOR field is at line 366.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna stated the conjecture in OEIS A271931. The TrureTuring theorem D5.S1.Recurrence.Invariants.HannaPrimeSubstitutionIntegrality.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves the full assertion.",
+    "revision": "cc4bb487c878aaac0747eb1cce0eab9c8b4b78e3",
+    "sha256": "579f34012e11f4d0c87a14d80c4441328ab6a1975cdc38f98c96efe893e12553"
+  },
+  "source_digest": "579f34012e11f4d0c87a14d80c4441328ab6a1975cdc38f98c96efe893e12553",
+  "sources": {
+    "README.md": {
+      "sha256": "579f34012e11f4d0c87a14d80c4441328ab6a1975cdc38f98c96efe893e12553"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime →\n    ∃ G : PowerSeries ℤ, PowerSeries.constantCoeff G = 0 ∧\n      PowerSeries.coeff 1 G = 1 ∧\n      G ^ p = PowerSeries.subst (PowerSeries.X ^ p + (p : PowerSeries ℤ) * PowerSeries.X * G ^ p) G\n",
+    "state": "preparing",
+    "target_digest": "8b859853ac7f8d07a2ffbc810595775728e0f50fba9c217b33a5d4a11598b6f0"
+  },
+  "target_id": "proposition"
+}

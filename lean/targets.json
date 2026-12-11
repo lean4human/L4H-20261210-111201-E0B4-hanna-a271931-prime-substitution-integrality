@@ -24,6 +24,30 @@
           "value": "猜想问这种非线性形式代换能否对每个素数指数给出归一化的整数系数解。$p=5,7,11$ 分别对应 OEIS A271931、A271932 和 A271933 的定义方程。"
         }
       },
+      "review": {
+        "boundary_cases": "The prime 2 is included. Zero, one and composite numbers fail the premise. The degree-zero and degree-one witness conditions are both enforced.",
+        "correspondence": {
+          "conclusion": "Each prime has a normalized G whose p-th power equals outer G composed with the inner series x to p plus p times x times G to p.",
+          "correspondence": "The exact Lean fragments give the same quantifier order, coefficient ring, normalizations, powers and direction of composition. The normalized G is the selected root whenever the powered equality holds.",
+          "definitions": "The natural number p is both the exponent and the integer scalar multiplier. G is a formal power series over ℤ. The symbol [x] extracts its degree-one coefficient.",
+          "hypotheses": "The prime predicate restricts p. The constant and linear equalities constrain the existential witness. Positivity of p and the factor x give the inner argument zero constant coefficient.",
+          "reviewer": "site-review-zbUUodXcubrL8nfXimHi-VTBoQ1TCZjuQBs0RwdCFgk",
+          "scope": "This is the universal prime existence conjecture in the final A271931 comment. The archive’s composite, uniqueness, multiplier and reversion matters have separate coordinates.",
+          "source_statement": "OEIS A271931, archived HTML line 208, asks for an integer series at every prime with constant coefficient zero and linear coefficient one. HTML line 258 gives the powered equation in the prime-five instance."
+        },
+        "dependencies": "Target.lean imports Mathlib for Nat.Prime, PowerSeries and formal substitution. The later proof citation separately imports the pinned TrureTuring module.",
+        "domains": "Natural numbers index the prime exponent and series degrees. The coefficient ring is the integers. Substitution and powers are formal series operations.",
+        "evidence": {
+          "audit_sha256": "c5794d54f2c5aeeb2227cabaaa6e41036c8ac0e5cde87b8249a80fbc21dd4bb8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d60d551ba20675e3979936924d2032919c3269db5679c196ded316148c50101f"
+        },
+        "nonvacuity": "There are eligible primes and the witness must start with x, which excludes the zero solution. The equation requires equality in every degree.",
+        "preparer": "site-publication-cc4bb487c878aaac0747eb1cce0eab9c8b4b78e3",
+        "reviewer": "site-review-zbUUodXcubrL8nfXimHi-VTBoQ1TCZjuQBs0RwdCFgk",
+        "source_sha256": "579f34012e11f4d0c87a14d80c4441328ab6a1975cdc38f98c96efe893e12553",
+        "target_digest": "8b859853ac7f8d07a2ffbc810595775728e0f50fba9c217b33a5d4a11598b6f0"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "cc4bb487c878aaac0747eb1cce0eab9c8b4b78e3",
         "sha256": "579f34012e11f4d0c87a14d80c4441328ab6a1975cdc38f98c96efe893e12553"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8b859853ac7f8d07a2ffbc810595775728e0f50fba9c217b33a5d4a11598b6f0"
     }
   }
